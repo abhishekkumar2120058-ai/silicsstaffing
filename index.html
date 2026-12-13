@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SILICS STAFFING | Connecting Great Talent With Great Opportunities</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans (Display) + Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        silics: {
+                            navy: '#0B1547',
+                            royal: '#14297A',
+                            blue: '#1A65F1',
+                            blueHover: '#1250C4',
+                            sky: '#38BDF8',
+                            slateBg: '#F4F7FB',
+                            cardBorder: '#E5ECF5',
+                            textMuted: '#5A677D'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: #FFFFFF;
+            color: #0B1547;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+
+        .silics-hero-bg {
+            background: radial-gradient(circle at 82% 22%, rgba(26, 101, 241, 0.28) 0%, rgba(11, 21, 71, 0) 52%),
+                        linear-gradient(135deg, #070E33 0%, #0B1547 52%, #132875 100%);
+        }
+
+        .corp-card {
+            background: #FFFFFF;
+            border: 1px solid #E5ECF5;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.25s ease;
+        }
+        .corp-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 34px -12px rgba(11, 21, 71, 0.12), 0 4px 12px -4px rgba(26, 101, 241, 0.08);
+            border-color: #BFD4FC;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.2s ease;
+        }
+        .nav-link.active {
+            color: #1A65F1;
+            font-weight: 600;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -6px;
+            height: 2.5px;
+            border-radius: 999px;
+            background-color: #1A65F1;
+        }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .page-view {
+            animation: fadeSlideUp 0.28s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-silics-blue selection:text-white flex flex-col min-h-screen">
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- =================================================================
+         TOP NAVIGATION BAR (Sticky Single-Row Header)
+         ================================================================= -->
+    <header id="mainNavbar" class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Brand Logo (Uses uploaded logo file with crisp vector fallback) -->
+                <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left focus:outline-none group shrink-0">
+                    <div class="w-11 h-11 rounded-xl bg-white border border-slate-200/90 flex items-center justify-center p-1.5 shadow-sm group-hover:border-silics-blue/50 transition-colors">
+                        <img src="Gemini_Generated_Image_y5uvbty5uvbty5uv.png"
+                             alt="SILICS STAFFING Logo"
+                             onerror="this.style.display='none'; document.getElementById('navLogoFallback').classList.remove('hidden');"
+                             class="w-full h-full object-contain">
+                        <svg id="navLogoFallback" class="hidden w-full h-full" viewBox="0 0 100 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M68 21C60 14 47 12 35 16C23 20 18 30 21 41C24 51 36 54 51 58C66 62 74 67 73 79C72 91 59 98 44 98C33 98 24 93 20 86" stroke="#1A65F1" stroke-width="12" stroke-linecap="round"/>
+                            <path d="M74 29C66 20 52 18 39 23C28 27 24 36 28 45C32 53 44 55 57 60C69 65 76 74 70 85C64 95 48 99 34 94" stroke="#0B1547" stroke-width="7" stroke-linecap="round"/>
+                            <circle cx="71" cy="22" r="9.5" fill="#1A65F1"/>
+                            <circle cx="48" cy="44" r="6.5" fill="#0B1547"/>
+                            <circle cx="51" cy="62" r="6" fill="#1A65F1"/>
+                            <circle cx="26" cy="89" r="9.5" fill="#0B1547"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-[22px] sm:text-[24px] tracking-[0.06em] text-silics-navy leading-none">
+                            SILICS
+                        </span>
+                        <span class="text-[10px] font-semibold tracking-[0.34em] text-silics-navy/80 uppercase mt-1 leading-none">
+                            STAFFING
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-7 text-[14.5px] font-medium text-silics-navy">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-link active hover:text-silics-blue">Home</button>
+                    <button onclick="navigateTo('about')" data-nav="about" class="nav-link hover:text-silics-blue">About Us</button>
+                    <button onclick="navigateTo('services')" data-nav="services" class="nav-link hover:text-silics-blue">Services</button>
+                    <button onclick="navigateTo('industries')" data-nav="industries" class="nav-link hover:text-silics-blue">Industries</button>
+                    <button onclick="navigateTo('case-studies')" data-nav="case-studies" class="nav-link hover:text-silics-blue">Case Studies</button>
+                    <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link hover:text-silics-blue">Contact Us</button>
+                </nav>
+
+                <!-- Desktop Primary CTA -->
+                <div class="hidden lg:flex items-center shrink-0">
+                    <button onclick="openGetStartedModal()" class="bg-silics-blue hover:bg-silics-blueHover text-white font-semibold text-sm px-6 py-3 rounded-full shadow-md shadow-blue-600/20 transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2">
+                        <span>Get Started</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex lg:hidden items-center gap-2">
+                    <button onclick="openGetStartedModal()" class="bg-silics-blue hover:bg-silics-blueHover text-white font-semibold text-xs px-4 py-2.5 rounded-full shadow-sm">
+                        Get Started
+                    </button>
+                    <button onclick="toggleMobileMenu()" aria-label="Toggle navigation menu" class="p-2 rounded-xl text-silics-navy hover:bg-slate-100">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-5 space-y-1 shadow-lg">
+            <button onclick="navigateTo('home'); toggleMobileMenu();" data-mnav="home" class="w-full text-left block px-4 py-2.5 rounded-xl text-base font-semibold text-silics-blue bg-blue-50/70">Home</button>
+            <button onclick="navigateTo('about'); toggleMobileMenu();" data-mnav="about" class="w-full text-left block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">About Us</button>
+            <button onclick="navigateTo('services'); toggleMobileMenu();" data-mnav="services" class="w-full text-left block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Services</button>
+            <button onclick="navigateTo('industries'); toggleMobileMenu();" data-mnav="industries" class="w-full text-left block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Industries</button>
+            <button onclick="navigateTo('case-studies'); toggleMobileMenu();" data-mnav="case-studies" class="w-full text-left block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Case Studies</button>
+            <button onclick="navigateTo('contact'); toggleMobileMenu();" data-mnav="contact" class="w-full text-left block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Contact Us</button>
+        </div>
+    </header>
+
+    <!-- =================================================================
+         MAIN CONTENT AREA (6 SWITCHABLE MULTI-PAGE VIEWS)
+         ================================================================= -->
+    <main class="flex-grow">
+
+        <!-- =============================================================
+             VIEW 1: HOME PAGE
+             ============================================================= -->
+        <div id="view-home" class="page-view">
+
+            <!-- Split Hero Section -->
+            <section class="silics-hero-bg text-white pt-10 pb-16 lg:pt-14 lg:pb-20 relative overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                        <!-- Left Column: Headline & Dual CTAs -->
+                        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-sky-200">
+                                <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                                <span>Silics Staffing New Delhi &bull; Recruitment &amp; Placement</span>
+                            </div>
+
+                            <h1 class="font-display font-extrabold text-4xl sm:text-5xl xl:text-[54px] leading-[1.1] tracking-tight text-white">
+                                Connecting Great Talent With <span class="text-sky-400">Great Opportunities</span>
+                            </h1>
+
+                            <p class="text-[#DCE6FF] text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
+                                Practical recruitment support for businesses hiring across offices, sales, calling, finance, operations, and field roles—and clear career paths for candidates.
+                            </p>
+
+                            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-1">
+                                <button onclick="openGetStartedModal()" class="bg-silics-blue hover:bg-silics-blueHover text-white font-semibold text-sm sm:text-[15px] px-7 py-3.5 rounded-full shadow-lg shadow-blue-600/30 transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2">
+                                    <span>Hire Talent</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="navigateTo('contact', 'candidate')" class="bg-white/10 hover:bg-white/15 text-white font-semibold text-sm sm:text-[15px] px-7 py-3.5 rounded-full border border-white/25 backdrop-blur-sm transition-all duration-200">
+                                    Find Jobs
+                                </button>
+                            </div>
+
+                            <!-- Key Role Highlights -->
+                            <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs text-slate-300">
+                                <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-sky-400"></i> Role-Screened Profiles</span>
+                                <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-sky-400"></i> Office, Sales &amp; Calling</span>
+                                <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-sky-400"></i> Direct Team Coordination</span>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Interactive Photo Carousel -->
+                        <div class="lg:col-span-6">
+                            <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-silics-royal aspect-[16/10]">
+
+                                <!-- Slide 1: Office & Front-Desk / Operations -->
+                                <div class="carousel-slide absolute inset-0 transition-opacity duration-700 opacity-100 z-10">
+                                    <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85"
+                                         onerror="this.onerror=null;this.src='https://placehold.co/1000x625/0B1547/FFFFFF?text=Office+%26+Front+Desk+Hiring';"
+                                         alt="Professionals collaborating in a modern corporate office"
+                                         class="w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-silics-navy/90 via-silics-navy/25 to-transparent"></div>
+                                    <div class="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-6 sm:right-6 flex items-end justify-between gap-4">
+                                        <div>
+                                            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-silics-blue text-white mb-1.5">Front Office, Admin &amp; Operations</span>
+                                            <p class="text-white font-display font-bold text-sm sm:text-base">Dependable Staff for Everyday Business Operations</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Slide 2: Candidate Interview & Fit -->
+                                <div class="carousel-slide absolute inset-0 transition-opacity duration-700 opacity-0 z-0 pointer-events-none">
+                                    <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=1200&q=85"
+                                         onerror="this.onerror=null;this.src='https://placehold.co/1000x625/0B1547/FFFFFF?text=Candidate+Screening+%26+Interviews';"
+                                         alt="Candidate discussion and practical interview alignment"
+                                         class="w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-silics-navy/90 via-silics-navy/25 to-transparent"></div>
+                                    <div class="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-6 sm:right-6">
+                                        <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-sky-500 text-silics-navy mb-1.5">Practical Screening</span>
+                                        <p class="text-white font-display font-bold text-sm sm:text-base">Matching Role Duties, Location &amp; Expectations</p>
+                                    </div>
+                                </div>
+
+                                <!-- Slide 3: Sales, Support & Growth Teams -->
+                                <div class="carousel-slide absolute inset-0 transition-opacity duration-700 opacity-0 z-0 pointer-events-none">
+                                    <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=85"
+                                         onerror="this.onerror=null;this.src='https://placehold.co/1000x625/0B1547/FFFFFF?text=Sales%2C+Calling+%26+Team+Growth';"
+                                         alt="Sales and operations team planning together"
+                                         class="w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-silics-navy/90 via-silics-navy/25 to-transparent"></div>
+                                    <div class="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-6 sm:right-6">
+                                        <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-silics-blue text-white mb-1.5">Sales, Calling &amp; Logistics</span>
+                                        <p class="text-white font-display font-bold text-sm sm:text-base">Building Active Commercial &amp; Support Teams</p>
+                                    </div>
+                                </div>
+
+                                <!-- Carousel Prev / Next Controls -->
+                                <button onclick="prevHeroSlide()" aria-label="Previous slide" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-silics-navy/65 hover:bg-silics-navy text-white flex items-center justify-center backdrop-blur-sm transition">
+                                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                                </button>
+                                <button onclick="nextHeroSlide()" aria-label="Next slide" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-silics-navy/65 hover:bg-silics-navy text-white flex items-center justify-center backdrop-blur-sm transition">
+                                    <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                                </button>
+
+                                <!-- Slide Indicators -->
+                                <div class="absolute bottom-4 right-6 z-20 hidden sm:flex items-center gap-1.5">
+                                    <button onclick="goToHeroSlide(0)" aria-label="Slide 1" class="carousel-dot w-5 h-2 rounded-full bg-white transition-all"></button>
+                                    <button onclick="goToHeroSlide(1)" aria-label="Slide 2" class="carousel-dot w-2 h-2 rounded-full bg-white/45 hover:bg-white/80 transition-all"></button>
+                                    <button onclick="goToHeroSlide(2)" aria-label="Slide 3" class="carousel-dot w-2 h-2 rounded-full bg-white/45 hover:bg-white/80 transition-all"></button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Home Section 2: Core Hiring Verticals Preview -->
+            <section class="bg-white py-16 sm:py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-silics-blue">Key Hiring Verticals</span>
+                            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-silics-navy mt-1">Roles We Regularly Hire For</h2>
+                        </div>
+                        <button onclick="navigateTo('services')" class="self-start sm:self-auto text-sm font-semibold text-silics-blue hover:underline flex items-center gap-1.5">
+                            <span>View All 12 Services</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div onclick="openServiceDetail('front-office')" class="corp-card rounded-2xl p-6 cursor-pointer group">
+                            <div class="w-12 h-12 rounded-xl bg-silics-blue text-white flex items-center justify-center mb-4 shadow-sm group-hover:scale-105 transition-transform">
+                                <i data-lucide="concierge-bell" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-silics-navy mb-1.5">Front Office, Reception &amp; Admin</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Receptionists, visitor coordinators, office assistants, and admin staff.</p>
+                        </div>
+
+                        <div onclick="openServiceDetail('sales')" class="corp-card rounded-2xl p-6 cursor-pointer group">
+                            <div class="w-12 h-12 rounded-xl bg-silics-blue text-white flex items-center justify-center mb-4 shadow-sm group-hover:scale-105 transition-transform">
+                                <i data-lucide="trending-up" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-silics-navy mb-1.5">Sales &amp; Business Development</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Inside sales, field executives, client follow-up, and account associates.</p>
+                        </div>
+
+                        <div onclick="openServiceDetail('accounts-finance')" class="corp-card rounded-2xl p-6 cursor-pointer group">
+                            <div class="w-12 h-12 rounded-xl bg-silics-blue text-white flex items-center justify-center mb-4 shadow-sm group-hover:scale-105 transition-transform">
+                                <i data-lucide="calculator" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-silics-navy mb-1.5">Accounts, Finance &amp; Tally</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Accountants, Tally/GST billing staff, ledger tracking, and finance support.</p>
+                        </div>
+
+                        <div onclick="openServiceDetail('bpo')" class="corp-card rounded-2xl p-6 cursor-pointer group">
+                            <div class="w-12 h-12 rounded-xl bg-silics-blue text-white flex items-center justify-center mb-4 shadow-sm group-hover:scale-105 transition-transform">
+                                <i data-lucide="headphones" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-silics-navy mb-1.5">BPO &amp; Telecalling Operations</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Telecallers, customer support associates, and calling team leads.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Home Section 3: Employer Feedback Preview (3 Cards) -->
+            <section class="bg-silics-slateBg border-y border-slate-200/80 py-16 sm:py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-silics-blue">Hiring Perspectives</span>
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-silics-navy mt-1">Feedback From Hiring Teams</h2>
+                        </div>
+                        <button onclick="navigateTo('case-studies')" class="self-start sm:self-auto text-sm font-semibold text-silics-blue hover:underline flex items-center gap-1.5">
+                            <span>Read All Case Studies &amp; Feedback</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <div id="homeReviewsPreview" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+                </div>
+            </section>
+
+            <!-- Home Dual CTA Banner -->
+            <section class="bg-white py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                    <div class="silics-hero-bg rounded-3xl p-8 sm:p-12 text-white flex flex-col lg:flex-row items-center justify-between gap-8 shadow-xl">
+                        <div class="max-w-2xl text-center lg:text-left">
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Looking to Hire Reliable Staff or Find the Right Role?</h2>
+                            <p class="text-[#DCE6FF] text-sm sm:text-base mt-2.5">
+                                Share your hiring mandate with Silics Staffing New Delhi or submit your resume for open roles across offices, sales, support, and operations.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap justify-center gap-4 shrink-0">
+                            <button onclick="openGetStartedModal()" class="bg-white text-silics-navy hover:bg-blue-50 font-bold text-sm px-7 py-3.5 rounded-full shadow-md transition-all">
+                                Start Hiring Now
+                            </button>
+                            <button onclick="navigateTo('contact', 'candidate')" class="bg-silics-blue hover:bg-silics-blueHover text-white font-semibold text-sm px-7 py-3.5 rounded-full border border-white/25 transition-all">
+                                Submit Your CV
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =============================================================
+             VIEW 2: ABOUT US PAGE
+             ============================================================= -->
+        <div id="view-about" class="page-view hidden">
+
+            <section class="silics-hero-bg text-white py-14 sm:py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-sky-300">About Silics Staffing New Delhi</span>
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-2 max-w-3xl leading-tight">
+                        Practical Hiring Support for Businesses. Steady Careers for Candidates.
+                    </h1>
+                    <p class="text-[#DCE6FF] text-base sm:text-lg mt-4 max-w-2xl">
+                        Based in New Delhi, supporting organizations and job seekers across core commercial, administrative, technical, and field functions.
+                    </p>
+                </div>
+            </section>
+
+            <section class="bg-white py-16 sm:py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-6 space-y-5">
+                            <span class="inline-block text-xs font-bold uppercase tracking-widest text-silics-blue bg-blue-50 px-3.5 py-1.5 rounded-full">
+                                01 &bull; Who We Are
+                            </span>
+                            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-silics-navy leading-tight">
+                                Focused Recruitment Without Unnecessary Noise
+                            </h2>
+                            <p class="text-slate-600 text-base leading-relaxed">
+                                <strong>SILICS STAFFING</strong> is a recruitment and workforce placement practice operating from <strong>Silics Staffing New Delhi</strong>. We help companies fill practical day-to-day and specialized roles—including Sales, BPO &amp; Telecalling, Front Office &amp; Reception, Accounts &amp; Tally, Back Office, IT, HR &amp; Payroll, Healthcare, Real Estate, Construction, and Logistics.
+                            </p>
+                            <p class="text-slate-600 text-base leading-relaxed">
+                                Rather than sending bulk unreviewed resumes, we focus on understanding real job requirements—such as shift timings, communication comfort, local commute, salary expectations, and notice period—before connecting employers with candidates.
+                            </p>
+                        </div>
+
+                        <div class="lg:col-span-6">
+                            <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200">
+                                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1100&q=85"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/960x600/0B1547/FFFFFF?text=Silics+Staffing+New+Delhi';"
+                                     alt="Recruitment team reviewing hiring requirements and candidate fit"
+                                     class="w-full h-[320px] sm:h-[360px] object-cover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Practical Working Standards Strip -->
+            <section class="bg-silics-slateBg border-y border-slate-200/80 py-12">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                            <div class="font-display font-extrabold text-xl sm:text-2xl text-silics-blue">Role-First Sourcing</div>
+                            <div class="font-semibold text-sm text-silics-navy mt-1">Clear JD &amp; Fit Alignment</div>
+                            <p class="text-xs text-slate-500 mt-1">Profiles screened against actual day-to-day role duties</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                            <div class="font-display font-extrabold text-xl sm:text-2xl text-silics-navy">Practical Screening</div>
+                            <div class="font-semibold text-sm text-silics-navy mt-1">Basic &amp; Role Readiness</div>
+                            <p class="text-xs text-slate-500 mt-1">Checks on communication, location fit, and salary alignment</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                            <div class="font-display font-extrabold text-xl sm:text-2xl text-silics-blue">Direct Coordination</div>
+                            <div class="font-semibold text-sm text-silics-navy mt-1">Smooth Interview Scheduling</div>
+                            <p class="text-xs text-slate-500 mt-1">Clear follow-ups with both employers and candidates</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                            <div class="font-display font-extrabold text-xl sm:text-2xl text-silics-navy">Honest Process</div>
+                            <div class="font-semibold text-sm text-silics-navy mt-1">Transparent Expectations</div>
+                            <p class="text-xs text-slate-500 mt-1">Straightforward timelines and realistic hiring guidance</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mission & Approach -->
+            <section class="bg-white py-16 sm:py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-xs font-bold uppercase tracking-widest text-silics-blue">02 &bull; Purpose &amp; Approach</span>
+                        <h2 class="font-display font-extrabold text-3xl text-silics-navy mt-2">Our Mission &amp; Long-Term Approach</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="corp-card rounded-2xl p-8 border-t-4 border-t-silics-blue">
+                            <div class="w-12 h-12 rounded-xl bg-blue-50 text-silics-blue flex items-center justify-center mb-5">
+                                <i data-lucide="target" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-2xl text-silics-navy mb-3">Our Mission</h3>
+                            <p class="text-slate-600 text-base leading-relaxed">
+                                To connect businesses with dependable candidates who can perform from day one, while helping job seekers find genuine, well-matched opportunities without confusion or runaround.
+                            </p>
+                        </div>
+
+                        <div class="corp-card rounded-2xl p-8 border-t-4 border-t-silics-navy">
+                            <div class="w-12 h-12 rounded-xl bg-slate-100 text-silics-navy flex items-center justify-center mb-5">
+                                <i data-lucide="compass" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-2xl text-silics-navy mb-3">Our Approach</h3>
+                            <p class="text-slate-600 text-base leading-relaxed">
+                                Good hiring comes from listening closely to what an employer actually needs—whether it is a receptionist, accountant, telecaller, sales executive, or engineer—and respecting a candidate's time and career goals.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why Work With Us (4 Core Pillars) -->
+            <section class="bg-silics-slateBg border-y border-slate-200/80 py-16 sm:py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-xs font-bold uppercase tracking-widest text-silics-blue">03 &bull; Working Principles</span>
+                        <h2 class="font-display font-extrabold text-3xl text-silics-navy mt-2">How We Support Employers &amp; Candidates</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-silics-blue text-white flex items-center justify-center mb-4">
+                                <i data-lucide="filter" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-silics-navy mb-2">Filtered Shortlists</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                We screen for basic role fit, salary alignment, and availability before sharing profiles with your team.
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-silics-navy text-white flex items-center justify-center mb-4">
+                                <i data-lucide="layers" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-silics-navy mb-2">Everyday &amp; Core Roles</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Strong focus on roles companies hire for regularly: front office, sales, calling, accounts, admin, and operations.
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-silics-blue text-white flex items-center justify-center mb-4">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-silics-navy mb-2">Respect for Candidates</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Clear communication about job roles, work location, and interview timings so candidates know what to expect.
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-silics-navy text-white flex items-center justify-center mb-4">
+                                <i data-lucide="handshake" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-silics-navy mb-2">Responsive Follow-Through</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Practical support from requirement intake and interview coordination through offer closure and joining.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How We Work (4-Step Hiring Process) -->
+            <section class="bg-white py-16 sm:py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-xs font-bold uppercase tracking-widest text-silics-blue">04 &bull; Step-by-Step Workflow</span>
+                        <h2 class="font-display font-extrabold text-3xl text-silics-navy mt-2">Our 4-Step Hiring Process</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="corp-card rounded-2xl p-6 relative">
+                            <span class="inline-block font-display font-extrabold text-xs px-3 py-1 rounded-full bg-blue-50 text-silics-blue mb-4">STEP 01</span>
+                            <h3 class="font-display font-bold text-lg text-silics-navy mb-2">Requirement Clarity</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">We note exact role duties, location, shift/work mode, experience range, and salary band.</p>
+                        </div>
+
+                        <div class="corp-card rounded-2xl p-6 relative">
+                            <span class="inline-block font-display font-extrabold text-xs px-3 py-1 rounded-full bg-blue-50 text-silics-blue mb-4">STEP 02</span>
+                            <h3 class="font-display font-bold text-lg text-silics-navy mb-2">Targeted Sourcing</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">We reach out to matching candidates from our applicant pool, referrals, and active job channels.</p>
+                        </div>
+
+                        <div class="corp-card rounded-2xl p-6 relative">
+                            <span class="inline-block font-display font-extrabold text-xs px-3 py-1 rounded-full bg-blue-50 text-silics-blue mb-4">STEP 03</span>
+                            <h3 class="font-display font-bold text-lg text-silics-navy mb-2">Practical Screening</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">We verify basic qualifications, communication, current CTC, notice period, and willingness for the role.</p>
+                        </div>
+
+                        <div class="corp-card rounded-2xl p-6 relative">
+                            <span class="inline-block font-display font-extrabold text-xs px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 mb-4">STEP 04</span>
+                            <h3 class="font-display font-bold text-lg text-silics-navy mb-2">Interview &amp; Joining</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">We coordinate interviews, share feedback smoothly, and assist up to offer acceptance and joining.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =============================================================
+             VIEW 3: SERVICES PAGE (12 High-Hiring Verticals)
+             ============================================================= -->
+        <div id="view-services" class="page-view hidden">
+
+            <section class="silics-hero-bg text-white py-14 sm:py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-sky-300">Recruitment Verticals</span>
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-2">Our Staffing &amp; Hiring Services</h1>
+                    <p class="text-[#DCE6FF] text-base sm:text-lg mt-3 max-w-2xl">
+                        12 structured hiring verticals covering high-demand office, sales, support, finance, logistics, and sector roles. Click any card for role details.
+                    </p>
+                </div>
+            </section>
+
+            <section class="bg-white py-14 sm:py-18">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+
+                    <!-- Filter Tabs -->
+                    <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12" id="serviceFilterTabs">
+                        <button onclick="filterServices('all')" data-sfilter="all" class="s-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-silics-blue text-white shadow-sm transition-all">
+                            All Services (12)
+                        </button>
+                        <button onclick="filterServices('corporate')" data-sfilter="corporate" class="s-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-silics-slateBg text-slate-700 hover:bg-blue-50 transition-all">
+                            Office, Admin, Finance &amp; IT
+                        </button>
+                        <button onclick="filterServices('sales-ops')" data-sfilter="sales-ops" class="s-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-silics-slateBg text-slate-700 hover:bg-blue-50 transition-all">
+                            Sales, Calling &amp; Marketing
+                        </button>
+                        <button onclick="filterServices('field-sector')" data-sfilter="field-sector" class="s-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-silics-slateBg text-slate-700 hover:bg-blue-50 transition-all">
+                            Field, Logistics &amp; Sector
+                        </button>
+                    </div>
+
+                    <!-- Services Cards Container -->
+                    <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+                </div>
+            </section>
+        </div>
+
+        <!-- =============================================================
+             VIEW 4: INDUSTRIES PAGE
+             ============================================================= -->
+        <div id="view-industries" class="page-view hidden">
+
+            <section class="silics-hero-bg text-white py-14 sm:py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-sky-300">Sectors We Support</span>
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-2">Industries We Serve</h1>
+                    <p class="text-[#DCE6FF] text-base sm:text-lg mt-3 max-w-2xl">
+                        Role-focused hiring support across 8 key sectors. Click any industry to see common positions and hiring options.
+                    </p>
+                </div>
+            </section>
+
+            <section class="bg-white py-16 sm:py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                    <div id="industriesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =============================================================
+             VIEW 5: CASE STUDIES & EMPLOYER FEEDBACK PAGE
+             ============================================================= -->
+        <div id="view-case-studies" class="page-view hidden">
+
+            <section class="silics-hero-bg text-white py-14 sm:py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-sky-300">Practical Hiring Scenarios &amp; Feedback</span>
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-2">Case Studies &amp; Hiring Feedback</h1>
+                    <p class="text-[#DCE6FF] text-base sm:text-lg mt-3 max-w-2xl">
+                        How we approach common hiring bottlenecks across offices, sales desks, and calling teams—alongside realistic feedback from hiring managers.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Part A: 3 Realistic Hiring Case Studies -->
+            <section class="bg-white py-16 sm:py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                    <div class="max-w-2xl mb-12">
+                        <span class="text-xs font-bold uppercase tracking-widest text-silics-blue">Case Studies</span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-silics-navy mt-1">How We Handle Common Hiring Needs</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+                        <!-- Case 1: Front Office, Reception & Admin -->
+                        <div class="corp-card rounded-2xl p-7 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-silics-blue">Front Office &amp; Admin</span>
+                                    <span class="text-xs font-semibold text-slate-500">Office Operations</span>
+                                </div>
+                                <h3 class="font-display font-bold text-xl text-silics-navy mb-4">Filling Front-Desk Reception &amp; Office Coordinator Roles</h3>
+
+                                <div class="space-y-3 text-sm">
+                                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                        <span class="font-bold text-silics-navy block text-xs uppercase tracking-wider mb-1">Situation</span>
+                                        <p class="text-slate-600">Offices often receive applicants who lack basic visitor-handling etiquette, computer familiarity, or commute alignment for daily office hours.</p>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-blue-50/60 border border-blue-100">
+                                        <span class="font-bold text-silics-blue block text-xs uppercase tracking-wider mb-1">Our Approach</span>
+                                        <p class="text-slate-700">We check spoken clarity, polite front-desk manner, basic Excel/email comfort, and travel distance before scheduling interviews.</p>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                                        <span class="font-bold text-emerald-700 block text-xs uppercase tracking-wider mb-1">Practical Result</span>
+                                        <p class="text-slate-700">Employers spend less time interviewing mismatched applicants and connect with candidates ready for regular office attendance.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="openGetStartedModal('Front Office, Reception & Admin')" class="mt-6 w-full py-2.5 rounded-full border border-silics-blue text-silics-blue hover:bg-silics-blue hover:text-white text-xs font-bold transition-all">
+                                Hire For This Vertical &rarr;
+                            </button>
+                        </div>
+
+                        <!-- Case 2: BPO & Telecalling -->
+                        <div class="corp-card rounded-2xl p-7 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-silics-blue">BPO &amp; Telecalling</span>
+                                    <span class="text-xs font-semibold text-slate-500">Voice &amp; Calling</span>
+                                </div>
+                                <h3 class="font-display font-bold text-xl text-silics-navy mb-4">Sourcing Telecallers &amp; Customer Support Executives</h3>
+
+                                <div class="space-y-3 text-sm">
+                                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                        <span class="font-bold text-silics-navy block text-xs uppercase tracking-wider mb-1">Situation</span>
+                                        <p class="text-slate-600">Calling and support teams frequently face candidates dropping out due to unspoken shift rules, target pressure, or language gaps.</p>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-blue-50/60 border border-blue-100">
+                                        <span class="font-bold text-silics-blue block text-xs uppercase tracking-wider mb-1">Our Approach</span>
+                                        <p class="text-slate-700">We explain shift timings, calling expectations, and fixed/incentive structure upfront while checking Hindi/English speaking comfort.</p>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                                        <span class="font-bold text-emerald-700 block text-xs uppercase tracking-wider mb-1">Practical Result</span>
+                                        <p class="text-slate-700">Better interview attendance and clearer alignment between team leads and incoming calling executives.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="openGetStartedModal('BPO & Telecalling Operations')" class="mt-6 w-full py-2.5 rounded-full border border-silics-blue text-silics-blue hover:bg-silics-blue hover:text-white text-xs font-bold transition-all">
+                                Hire For This Vertical &rarr;
+                            </button>
+                        </div>
+
+                        <!-- Case 3: Sales & Accounts -->
+                        <div class="corp-card rounded-2xl p-7 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-silics-blue">Sales &amp; Accounts</span>
+                                    <span class="text-xs font-semibold text-slate-500">Commercial &amp; Finance</span>
+                                </div>
+                                <h3 class="font-display font-bold text-xl text-silics-navy mb-4">Matching Sales Executives &amp; Tally/Accounts Staff</h3>
+
+                                <div class="space-y-3 text-sm">
+                                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                        <span class="font-bold text-silics-navy block text-xs uppercase tracking-wider mb-1">Situation</span>
+                                        <p class="text-slate-600">Small and growing businesses need sales staff comfortable with client follow-ups and accounts staff familiar with billing and Tally.</p>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-blue-50/60 border border-blue-100">
+                                        <span class="font-bold text-silics-blue block text-xs uppercase tracking-wider mb-1">Our Approach</span>
+                                        <p class="text-slate-700">We filter candidates based on prior field/inside sales experience or practical Tally, invoicing, and ledger handling skills.</p>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                                        <span class="font-bold text-emerald-700 block text-xs uppercase tracking-wider mb-1">Practical Result</span>
+                                        <p class="text-slate-700">Hiring managers receive focused profiles matched to real budget and day-to-day operational needs.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="openGetStartedModal('Sales & Business Development')" class="mt-6 w-full py-2.5 rounded-full border border-silics-blue text-silics-blue hover:bg-silics-blue hover:text-white text-xs font-bold transition-all">
+                                Hire For This Vertical &rarr;
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Part B: 6 Hiring Team & Client Perspectives -->
+            <section class="bg-silics-slateBg border-t border-slate-200/80 py-16 sm:py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-xs font-bold uppercase tracking-widest text-silics-blue">Hiring Perspectives</span>
+                        <h2 class="font-display font-extrabold text-3xl text-silics-navy mt-2">Notes From Hiring Managers &amp; Partners</h2>
+                        <p class="text-slate-600 text-base mt-2">Observations from businesses coordinating with our team on office, sales, calling, and support roles.</p>
+                    </div>
+
+                    <div id="allEmployerReviewsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =============================================================
+             VIEW 6: CONTACT US PAGE (Silics Staffing New Delhi)
+             ============================================================= -->
+        <div id="view-contact" class="page-view hidden">
+
+            <section class="silics-hero-bg text-white py-14 sm:py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-sky-300">Reach Out To Us</span>
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-2">Contact Silics Staffing New Delhi</h1>
+                    <p class="text-[#DCE6FF] text-base sm:text-lg mt-3 max-w-2xl">
+                        Connect with Silics Staffing New Delhi for hiring inquiries, general questions, or to submit your CV for matching openings.
+                    </p>
+                </div>
+            </section>
+
+            <section class="bg-white py-16 sm:py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+
+                    <!-- Direct Contact Info Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+                        <a href="tel:+919811745138" class="corp-card rounded-2xl p-6 flex items-start gap-4 group">
+                            <div class="w-12 h-12 rounded-xl bg-blue-50 text-silics-blue group-hover:bg-silics-blue group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                                <i data-lucide="phone-call" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Call / WhatsApp</span>
+                                <h3 class="font-display font-bold text-lg text-silics-navy mt-0.5">+91 9811745138</h3>
+                                <p class="text-xs text-slate-500 mt-1">Mon – Sat, 9:30 AM – 7:00 PM IST</p>
+                            </div>
+                        </a>
+
+                        <a href="mailto:info@silicsstaffing.in" class="corp-card rounded-2xl p-6 flex items-start gap-4 group">
+                            <div class="w-12 h-12 rounded-xl bg-blue-50 text-silics-blue group-hover:bg-silics-blue group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                                <i data-lucide="mail" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Official Email</span>
+                                <h3 class="font-display font-bold text-lg text-silics-navy mt-0.5 break-all">info@silicsstaffing.in</h3>
+                                <p class="text-xs text-slate-500 mt-1">Hiring mandates, inquiries &amp; resumes</p>
+                            </div>
+                        </a>
+
+                        <a href="https://maps.google.com/?q=Silics+Staffing+New+Delhi" target="_blank" rel="noopener noreferrer" class="corp-card rounded-2xl p-6 flex items-start gap-4 group">
+                            <div class="w-12 h-12 rounded-xl bg-blue-50 text-silics-blue group-hover:bg-silics-blue group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                                <i data-lucide="map-pin" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Location</span>
+                                <h3 class="font-display font-bold text-lg text-silics-navy mt-0.5 leading-snug">Silics Staffing New Delhi</h3>
+                                <span class="inline-block text-xs font-semibold text-silics-blue mt-1 group-hover:underline">View New Delhi on Google Maps &rarr;</span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Split Layout: Left Tabbed Form + Right Employer Redirect & Map -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+                        <!-- Left 7 Cols -->
+                        <div class="lg:col-span-7 bg-silics-slateBg rounded-3xl p-6 sm:p-10 border border-slate-200/80">
+                            <div class="inline-flex p-1.5 rounded-full bg-white border border-slate-200 mb-7 shadow-sm">
+                                <button id="tabGeneralBtn" onclick="switchContactTab('general')" class="px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-silics-navy text-white transition-all">
+                                    General Business Inquiry
+                                </button>
+                                <button id="tabCandidateBtn" onclick="switchContactTab('candidate')" class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-silics-navy transition-all">
+                                    Job Seeker / Submit CV
+                                </button>
+                            </div>
+
+                            <!-- Form A: General Business Inquiry -->
+                            <form id="generalContactForm" onsubmit="handleGeneralContactSubmit(event)" class="space-y-4">
+                                <h2 class="font-display font-bold text-2xl text-silics-navy">Send Us a Message</h2>
+                                <p class="text-sm text-slate-600 mb-4">For general questions, meeting requests, or business coordination with Silics Staffing New Delhi.</p>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Your Name *</label>
+                                        <input type="text" required placeholder="Amitabh Singh" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Email Address *</label>
+                                        <input type="email" required placeholder="amitabh@domain.com" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Phone Number *</label>
+                                        <input type="tel" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Inquiry Subject *</label>
+                                        <select class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+                                            <option>General Inquiry</option>
+                                            <option>Schedule a Discussion</option>
+                                            <option>Business Coordination</option>
+                                            <option>Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Message *</label>
+                                    <textarea rows="4" required placeholder="How can our team help you?" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue"></textarea>
+                                </div>
+
+                                <button type="submit" class="bg-silics-navy hover:bg-silics-royal text-white font-semibold text-sm px-8 py-3.5 rounded-full shadow-md transition-all">
+                                    Send Message
+                                </button>
+                            </form>
+
+                            <!-- Form B: Candidate CV Submission -->
+                            <form id="candidateCvForm" onsubmit="handleCandidateCvSubmit(event)" class="hidden space-y-4">
+                                <h2 class="font-display font-bold text-2xl text-silics-navy">Apply for Jobs / Submit Your CV</h2>
+                                <p class="text-sm text-slate-600 mb-4">Share your preferred role and resume so we can reach out when a suitable opening matches.</p>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Full Name *</label>
+                                        <input type="text" required placeholder="Priya Sharma" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Mobile / WhatsApp *</label>
+                                        <input type="tel" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Preferred Role Domain *</label>
+                                        <select id="candidateRoleSelect" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+                                            <!-- Populated dynamically from SERVICES_DATA -->
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Total Experience *</label>
+                                        <select class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+                                            <option>Fresher (0–1 Year)</option>
+                                            <option>1 – 3 Years</option>
+                                            <option>3 – 6 Years</option>
+                                            <option>6+ Years (Senior / Lead)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Preferred Location *</label>
+                                        <input type="text" required placeholder="New Delhi / NCR / Remote" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Attach Resume (PDF / DOCX) *</label>
+                                        <input type="file" accept=".pdf,.doc,.docx" required class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 file:mr-3 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-silics-blue hover:file:bg-blue-100">
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="bg-silics-blue hover:bg-silics-blueHover text-white font-semibold text-sm px-8 py-3.5 rounded-full shadow-md transition-all">
+                                    Submit CV
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Right 5 Cols -->
+                        <div class="lg:col-span-5 space-y-6">
+                            <div class="silics-hero-bg rounded-3xl p-7 text-white shadow-lg">
+                                <span class="text-xs font-bold uppercase tracking-widest text-sky-300">Are You Hiring?</span>
+                                <h3 class="font-display font-bold text-xl mt-1.5">Share Your Hiring Requirement</h3>
+                                <p class="text-sm text-[#DCE6FF] mt-2 leading-relaxed">
+                                    Use our 3-step <strong>Employer Hiring Request</strong> form to select roles, headcount, work mode, and salary range in under a minute.
+                                </p>
+                                <button onclick="openGetStartedModal()" class="mt-5 inline-flex items-center gap-2 bg-white text-silics-navy hover:bg-blue-50 font-bold text-xs sm:text-sm px-6 py-3 rounded-full shadow transition-all">
+                                    <span>Launch Employer Hiring Flow</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+
+                            <div class="rounded-3xl overflow-hidden border border-slate-200 shadow-sm bg-white">
+                                <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+                                    <div>
+                                        <h4 class="font-display font-bold text-base text-silics-navy">Silics Staffing New Delhi</h4>
+                                        <p class="text-xs text-slate-500 mt-0.5">New Delhi, India</p>
+                                    </div>
+                                    <a href="https://maps.google.com/?q=Silics+Staffing+New+Delhi" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-blue-50 text-silics-blue hover:bg-silics-blue hover:text-white transition-colors" title="Open in Google Maps">
+                                        <i data-lucide="navigation" class="w-4 h-4"></i>
+                                    </a>
+                                </div>
+                                <div class="w-full h-56 bg-slate-100">
+                                    <iframe
+                                        title="Silics Staffing New Delhi Map"
+                                        src="https://www.openstreetmap.org/export/embed.html?bbox=77.1500%2C28.5300%2C77.3100%2C28.6600&layer=mapnik&marker=28.6139%2C77.2090"
+                                        class="w-full h-full border-0"
+                                        loading="lazy">
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- =================================================================
+         DEEP NAVY CORPORATE FOOTER
+         ================================================================= -->
+    <footer class="bg-silics-navy text-slate-300 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+
+                <!-- Col 1: Brand & Exact Logo -->
+                <div class="lg:col-span-4 space-y-4">
+                    <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left focus:outline-none">
+                        <div class="w-11 h-11 rounded-xl bg-white flex items-center justify-center p-1.5 shadow">
+                            <img src="Gemini_Generated_Image_y5uvbty5uvbty5uv.png"
+                                 alt="SILICS STAFFING Emblem"
+                                 onerror="this.style.display='none'; document.getElementById('footerLogoFallback').classList.remove('hidden');"
+                                 class="w-full h-full object-contain">
+                            <svg id="footerLogoFallback" class="hidden w-full h-full" viewBox="0 0 100 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M68 21C60 14 47 12 35 16C23 20 18 30 21 41C24 51 36 54 51 58C66 62 74 67 73 79C72 91 59 98 44 98C33 98 24 93 20 86" stroke="#1A65F1" stroke-width="12" stroke-linecap="round"/>
+                                <path d="M74 29C66 20 52 18 39 23C28 27 24 36 28 45C32 53 44 55 57 60C69 65 76 74 70 85C64 95 48 99 34 94" stroke="#0B1547" stroke-width="7" stroke-linecap="round"/>
+                                <circle cx="71" cy="22" r="9.5" fill="#1A65F1"/>
+                                <circle cx="48" cy="44" r="6.5" fill="#0B1547"/>
+                                <circle cx="51" cy="62" r="6" fill="#1A65F1"/>
+                                <circle cx="26" cy="89" r="9.5" fill="#0B1547"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-display font-extrabold text-2xl text-white tracking-[0.06em] block leading-none">SILICS</span>
+                            <span class="text-[10px] tracking-[0.34em] text-sky-300 uppercase font-semibold">STAFFING</span>
+                        </div>
+                    </button>
+                    <p class="text-sm text-slate-300 leading-relaxed max-w-sm">
+                        Connecting great talent with great opportunities. Practical recruitment and workforce placement support from Silics Staffing New Delhi.
+                    </p>
+                </div>
+
+                <!-- Col 2: Quick Navigation -->
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider">Navigation</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><button onclick="navigateTo('home')" class="hover:text-white transition-colors">Home</button></li>
+                        <li><button onclick="navigateTo('about')" class="hover:text-white transition-colors">About Us</button></li>
+                        <li><button onclick="navigateTo('services')" class="hover:text-white transition-colors">Services</button></li>
+                        <li><button onclick="navigateTo('industries')" class="hover:text-white transition-colors">Industries</button></li>
+                        <li><button onclick="navigateTo('case-studies')" class="hover:text-white transition-colors">Case Studies</button></li>
+                        <li><button onclick="navigateTo('contact')" class="hover:text-white transition-colors">Contact Us</button></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: High-Hiring Verticals -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider">Popular Hiring Verticals</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><button onclick="openServiceDetail('sales')" class="hover:text-white transition-colors text-left">Sales &amp; Business Development</button></li>
+                        <li><button onclick="openServiceDetail('bpo')" class="hover:text-white transition-colors text-left">BPO &amp; Telecalling Operations</button></li>
+                        <li><button onclick="openServiceDetail('front-office')" class="hover:text-white transition-colors text-left">Front Office, Reception &amp; Admin</button></li>
+                        <li><button onclick="openServiceDetail('accounts-finance')" class="hover:text-white transition-colors text-left">Accounts, Finance &amp; Tally</button></li>
+                        <li><button onclick="openServiceDetail('logistics')" class="hover:text-white transition-colors text-left">Logistics, Warehouse &amp; Supply</button></li>
+                        <li><button onclick="openServiceDetail('it')" class="hover:text-white transition-colors text-left">IT &amp; Software Development</button></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Contact Details -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider">Contact</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-sky-400 shrink-0 mt-1"></i>
+                            <span>Silics Staffing New Delhi</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                            <a href="tel:+919811745138" class="hover:text-white transition-colors">+91 9811745138</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                            <a href="mailto:info@silicsstaffing.in" class="hover:text-white transition-colors">info@silicsstaffing.in</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+                <p>&copy; 2026 SILICS STAFFING. All rights reserved.</p>
+                <p>Silics Staffing New Delhi &bull; Role-Focused Recruitment &amp; Placement</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =================================================================
+         MODAL 1: SERVICE ROLE PROFILE DETAIL MODAL
+         ================================================================= -->
+    <div id="serviceDetailModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-silics-navy/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-100 page-view relative">
+            <button onclick="closeServiceDetail()" aria-label="Close service details" class="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-silics-navy hover:bg-slate-100">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="flex items-center gap-4 mb-5">
+                <div id="sdIconBox" class="w-14 h-14 rounded-2xl bg-silics-blue text-white flex items-center justify-center shrink-0 shadow-md"></div>
+                <div>
+                    <span id="sdCategoryBadge" class="text-[11px] font-bold uppercase tracking-widest text-silics-blue bg-blue-50 px-2.5 py-1 rounded-full"></span>
+                    <h3 id="sdTitle" class="font-display font-extrabold text-2xl text-silics-navy mt-1"></h3>
+                </div>
+            </div>
+
+            <p id="sdDescription" class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6"></p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                <div class="bg-silics-slateBg p-4 rounded-2xl border border-slate-200/70">
+                    <h4 class="font-display font-bold text-xs uppercase tracking-wider text-silics-navy mb-2.5 flex items-center gap-1.5">
+                        <i data-lucide="briefcase" class="w-4 h-4 text-silics-blue"></i>
+                        <span>Key Job Roles We Hire</span>
+                    </h4>
+                    <ul id="sdRolesList" class="space-y-1.5 text-xs sm:text-sm text-slate-700"></ul>
+                </div>
+
+                <div class="bg-silics-slateBg p-4 rounded-2xl border border-slate-200/70">
+                    <h4 class="font-display font-bold text-xs uppercase tracking-wider text-silics-navy mb-2.5 flex items-center gap-1.5">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-silics-blue"></i>
+                        <span>Screening &amp; Role Fit Points</span>
+                    </h4>
+                    <ul id="sdSkillsList" class="space-y-1.5 text-xs sm:text-sm text-slate-700"></ul>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100">
+                <div class="text-xs text-slate-500">
+                    <span class="font-semibold text-silics-navy block">Experience Levels Covered:</span>
+                    <span id="sdExperience"></span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="closeServiceDetail()" class="px-5 py-2.5 rounded-full border border-slate-200 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-50">Close</button>
+                    <button id="sdHireBtn" class="px-6 py-2.5 rounded-full bg-silics-blue hover:bg-silics-blueHover text-white text-xs sm:text-sm font-semibold shadow-md flex items-center gap-1.5">
+                        <span>Hire for This Role</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================
+         MODAL 2: INDUSTRY DETAIL MODAL
+         ================================================================= -->
+    <div id="industryDetailModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-silics-navy/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-slate-100 page-view relative">
+            <button onclick="closeIndustryDetail()" aria-label="Close industry details" class="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-silics-navy hover:bg-slate-100">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <span class="text-xs font-bold uppercase tracking-widest text-silics-blue">Industry Workforce Support</span>
+            <h3 id="indTitle" class="font-display font-extrabold text-2xl text-silics-navy mt-1"></h3>
+            <p id="indDesc" class="text-sm text-slate-600 leading-relaxed mt-2 mb-5"></p>
+
+            <div class="bg-silics-slateBg p-4 rounded-2xl border border-slate-200/70 mb-5">
+                <h4 class="font-display font-bold text-xs uppercase tracking-wider text-silics-navy mb-2">Common Positions Staffed</h4>
+                <div id="indRolesTags" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="bg-blue-50/60 p-4 rounded-2xl border border-blue-100 mb-6">
+                <h4 class="font-display font-bold text-xs uppercase tracking-wider text-silics-blue mb-1.5">Hiring Support Options</h4>
+                <p id="indModels" class="text-xs sm:text-sm text-slate-700 font-medium"></p>
+            </div>
+
+            <div class="flex justify-end gap-3">
+                <button onclick="closeIndustryDetail()" class="px-5 py-2.5 rounded-full border border-slate-200 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-50">Close</button>
+                <button id="indHireBtn" class="px-6 py-2.5 rounded-full bg-silics-blue hover:bg-silics-blueHover text-white text-xs sm:text-sm font-semibold shadow-md">
+                    Request Sector Talent &rarr;
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================
+         MODAL 3: DEDICATED EMPLOYER 'GET STARTED' 3-STEP HIRING FLOW
+         ================================================================= -->
+    <div id="getStartedModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-silics-navy/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-100 page-view relative">
+            <button onclick="closeGetStartedModal()" aria-label="Close hiring request" class="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-silics-navy hover:bg-slate-100">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="mb-6">
+                <span class="text-xs font-bold uppercase tracking-widest text-silics-blue">Employer Hiring Request</span>
+                <h3 class="font-display font-extrabold text-2xl text-silics-navy mt-1">Start Hiring With SILICS STAFFING</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Share your role requirements in 3 quick steps so our team can begin sourcing.</p>
+
+                <div class="grid grid-cols-3 gap-2 mt-5">
+                    <div>
+                        <div id="gsBar1" class="h-1.5 rounded-full bg-silics-blue transition-all"></div>
+                        <span id="gsLabel1" class="block text-[11px] font-bold text-silics-blue mt-1">1. Roles &amp; Headcount</span>
+                    </div>
+                    <div>
+                        <div id="gsBar2" class="h-1.5 rounded-full bg-slate-200 transition-all"></div>
+                        <span id="gsLabel2" class="block text-[11px] font-semibold text-slate-400 mt-1">2. Budget &amp; Work Mode</span>
+                    </div>
+                    <div>
+                        <div id="gsBar3" class="h-1.5 rounded-full bg-slate-200 transition-all"></div>
+                        <span id="gsLabel3" class="block text-[11px] font-semibold text-slate-400 mt-1">3. Company Details</span>
+                    </div>
+                </div>
+            </div>
+
+            <form id="getStartedForm" onsubmit="submitGetStartedFlow(event)">
+
+                <!-- STEP 1: Select Roles & Headcount -->
+                <div id="gsStep1" class="space-y-5">
+                    <div>
+                        <label class="block text-xs font-bold text-silics-navy uppercase tracking-wider mb-2.5">Select Domain(s) You Are Hiring For *</label>
+                        <div id="gsDomainCheckboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-56 overflow-y-auto pr-1"></div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-silics-navy uppercase tracking-wider mb-2">Number of Positions (Headcount) *</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="gsHeadcount" value="1 Hire" class="peer sr-only" checked>
+                                <div class="text-center py-2.5 px-3 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 peer-checked:bg-silics-blue peer-checked:text-white peer-checked:border-silics-blue transition-all">1 Hire</div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="gsHeadcount" value="2 - 5 Hires" class="peer sr-only">
+                                <div class="text-center py-2.5 px-3 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 peer-checked:bg-silics-blue peer-checked:text-white peer-checked:border-silics-blue transition-all">2 – 5 Hires</div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="gsHeadcount" value="6 - 15 Hires" class="peer sr-only">
+                                <div class="text-center py-2.5 px-3 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 peer-checked:bg-silics-blue peer-checked:text-white peer-checked:border-silics-blue transition-all">6 – 15 Hires</div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="gsHeadcount" value="15+ Bulk Hiring" class="peer sr-only">
+                                <div class="text-center py-2.5 px-3 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 peer-checked:bg-silics-blue peer-checked:text-white peer-checked:border-silics-blue transition-all">15+ Bulk Hiring</div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 flex justify-end">
+                        <button type="button" onclick="goToGsStep(2)" class="bg-silics-blue hover:bg-silics-blueHover text-white font-semibold text-sm px-7 py-3 rounded-full shadow-md flex items-center gap-2">
+                            <span>Next: Budget &amp; Location</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Urgency, Work Mode, Location & CTC Budget -->
+                <div id="gsStep2" class="hidden space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-silics-navy uppercase tracking-wider mb-1.5">Hiring Timeline *</label>
+                            <select id="gsUrgency" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+                                <option>Immediate (Within 1–2 Weeks)</option>
+                                <option>Standard (Within 30 Days)</option>
+                                <option>Flexible / Upcoming Need</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-silics-navy uppercase tracking-wider mb-1.5">Work Mode *</label>
+                            <select id="gsWorkMode" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+                                <option>On-Site (Office / Field)</option>
+                                <option>Hybrid</option>
+                                <option>Remote / Work From Home</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-silics-navy uppercase tracking-wider mb-1.5">Hiring Location(s) *</label>
+                            <input id="gsLocation" type="text" placeholder="e.g. New Delhi, NCR, Pan-India" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-silics-navy uppercase tracking-wider mb-1.5">Salary / CTC Range *</label>
+                            <select id="gsBudget" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+                                <option>₹1.8 LPA – ₹3.5 LPA (Entry / Exec)</option>
+                                <option>₹3.5 LPA – ₹7.0 LPA (Mid-Level)</option>
+                                <option>₹7.0 LPA – ₹14.0 LPA (Senior / Lead)</option>
+                                <option>₹14.0 LPA+ (Specialist / Manager)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-silics-navy uppercase tracking-wider mb-1.5">Specific Job Title(s) or Notes</label>
+                        <input id="gsJobNotes" type="text" placeholder="e.g. Front office receptionist with good communication & Excel skills" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+                    </div>
+
+                    <div class="pt-3 flex items-center justify-between">
+                        <button type="button" onclick="goToGsStep(1)" class="px-5 py-2.5 rounded-full border border-slate-200 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-50">&larr; Back</button>
+                        <button type="button" onclick="goToGsStep(3)" class="bg-silics-blue hover:bg-silics-blueHover text-white font-semibold text-sm px-7 py-3 rounded-full shadow-md flex items-center gap-2">
+                            <span>Next: Company Contact</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Company & Contact Info -->
+                <div id="gsStep3" class="hidden space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-silics-navy uppercase tracking-wider mb-1.5">Company / Organization Name *</label>
+                            <input id="gsCompany" type="text" required placeholder="Company Name" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-silics-navy uppercase tracking-wider mb-1.5">Your Name &amp; Designation *</label>
+                            <input id="gsContactName" type="text" required placeholder="Name, HR / Manager" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-silics-navy uppercase tracking-wider mb-1.5">Work Email *</label>
+                            <input id="gsEmail" type="email" required placeholder="name@company.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-silics-navy uppercase tracking-wider mb-1.5">Direct Phone / WhatsApp *</label>
+                            <input id="gsPhone" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-100 text-xs text-slate-700">
+                        <span class="font-bold text-silics-navy">Next step:</span> Our team will review your requirement details and reach out to confirm role specifics and sourcing plan.
+                    </div>
+
+                    <div class="pt-3 flex items-center justify-between">
+                        <button type="button" onclick="goToGsStep(2)" class="px-5 py-2.5 rounded-full border border-slate-200 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-50">&larr; Back</button>
+                        <button type="submit" class="bg-silics-blue hover:bg-silics-blueHover text-white font-semibold text-sm px-8 py-3 rounded-full shadow-lg flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i>
+                            <span>Submit Hiring Request</span>
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- =================================================================
+         JAVASCRIPT DATA & INTERACTIVE APPLICATION LOGIC
+         ================================================================= -->
+    <script>
+        const SERVICES_DATA = [
+            {
+                id: 'sales',
+                title: 'Sales & Business Development',
+                category: 'sales-ops',
+                categoryLabel: 'Sales, Calling & Marketing',
+                icon: 'trending-up',
+                shortDesc: 'B2B, inside sales, field executives, and account managers focused on lead conversion and revenue.',
+                fullDesc: 'We source and screen sales candidates suited for field visits, inside sales calling, client follow-ups, and account growth across business lines.',
+                roles: ['Inside Sales & Business Development Executives', 'Field Sales & Territory Executives', 'B2B Client Acquisition Associates', 'Account & Relationship Executives', 'Sales Team Leads'],
+                skills: ['Clear Pitching & Follow-Up Discipline', 'Lead Handling & Objection Resolution', 'Local Territory & Market Comfort', 'Target Orientation & Reporting'],
+                experience: 'Entry-Level Executives to Team Leads (0 – 8+ Years)'
+            },
+            {
+                id: 'bpo',
+                title: 'BPO & Telecalling Operations',
+                category: 'sales-ops',
+                categoryLabel: 'Sales, Calling & Marketing',
+                icon: 'headphones',
+                shortDesc: 'Inbound/outbound customer support, voice/non-voice associates, and telecalling executives.',
+                fullDesc: 'Recruitment for customer service desks, telecalling teams, follow-up calling executives, and support associates who communicate clearly and reliably.',
+                roles: ['Inbound Customer Support Executives', 'Outbound Telecalling Executives', 'Voice & Non-Voice Process Associates', 'Follow-Up & Retention Callers', 'Calling Team Supervisors'],
+                skills: ['Clear Voice & Spoken Language Comfort', 'Polite & Patient Customer Handling', 'Basic Calling Script & CRM Note-Taking', 'Shift & Attendance Reliability'],
+                experience: 'Freshers, Associates & Team Leads (0 – 6+ Years)'
+            },
+            {
+                id: 'front-office',
+                title: 'Front Office, Reception & Admin',
+                category: 'corporate',
+                categoryLabel: 'Office, Admin, Finance & IT',
+                icon: 'concierge-bell',
+                shortDesc: 'Front-desk receptionists, visitor coordinators, office assistants, and general admin staff.',
+                fullDesc: 'Dedicated hiring for front-desk and office administration roles—ensuring welcoming reception handling, visitor logs, phone/mail coordination, and smooth office upkeep.',
+                roles: ['Front Office Executive & Receptionist', 'Client Lounge & Visitor Coordinator', 'Office Administrator & Assistant', 'Admin & Facilities Coordinator', 'Executive Support Staff'],
+                skills: ['Courteous Front-Desk & Phone Etiquette', 'Visitor & Courier / Dispatch Tracking', 'Basic MS Word, Excel & Email Usage', 'Punctuality & Presentable Communication'],
+                experience: 'Fresher to Experienced Office Staff (0 – 6+ Years)'
+            },
+            {
+                id: 'accounts-finance',
+                title: 'Accounts, Finance & Tally',
+                category: 'corporate',
+                categoryLabel: 'Office, Admin, Finance & IT',
+                icon: 'calculator',
+                shortDesc: 'Accountants, Tally/GST executives, billing/invoicing staff, and accounts assistants.',
+                fullDesc: 'Hiring support for day-to-day accounting, voucher entries, GST billing, vendor/client ledger reconciliation, and Tally-based finance operations.',
+                roles: ['Accounts Executive & Accountant', 'Tally Prime & GST Billing Executive', 'Accounts Payable / Receivable Staff', 'Junior Accountant & Bookkeeper', 'Finance & Billing Coordinator'],
+                skills: ['Tally Prime & Voucher / Ledger Entries', 'GST Invoicing & Basic Tax Familiarity', 'Excel Reconciliation & Bill Tracking', 'Attention to Numbers & Accuracy'],
+                experience: 'Junior Accounts to Senior Accountants (0 – 8+ Years)'
+            },
+            {
+                id: 'backoffice',
+                title: 'Back Office & Data Operations',
+                category: 'corporate',
+                categoryLabel: 'Office, Admin, Finance & IT',
+                icon: 'database',
+                shortDesc: 'MIS executives, data entry operators, documentation staff, and catalog/record executives.',
+                fullDesc: 'Staffing for structured back-office desks handling data entry, MIS reporting, record verification, order processing, and database updates.',
+                roles: ['Back-Office Operations Executive', 'MIS & Excel Reporting Executive', 'Data Entry & Verification Operator', 'Documentation & Record Executive', 'Catalog & Portal Data Executive'],
+                skills: ['Accurate Data Entry & Typing Speed', 'MS Excel Sorting, Filters & Basic Formulas', 'Document & File Organization', 'Consistent Daily Task Completion'],
+                experience: 'Fresher to Back-Office Coordinators (0 – 6+ Years)'
+            },
+            {
+                id: 'logistics',
+                title: 'Logistics, Warehouse & Supply',
+                category: 'field-sector',
+                categoryLabel: 'Field, Logistics & Sector',
+                icon: 'truck',
+                shortDesc: 'Warehouse supervisors, inventory executives, dispatch coordinators, and supply chain staff.',
+                fullDesc: 'Practical recruitment for storage hubs, dispatch desks, stock/inventory tracking, and local supply movement across commercial and retail setups.',
+                roles: ['Warehouse & Store Executive', 'Inventory & Stock Management Staff', 'Dispatch & Logistics Coordinator', 'Supply Chain Operations Executive', 'Hub / Godown Supervisor'],
+                skills: ['Stock Inward/Outward & Challan Tracking', 'Dispatch Coordination & Vendor Follow-Up', 'Basic Inventory Sheet / ERP Handling', 'On-Ground Operational Discipline'],
+                experience: 'Store Staff to Operations Supervisors (0 – 8+ Years)'
+            },
+            {
+                id: 'it',
+                title: 'IT & Software Development',
+                category: 'corporate',
+                categoryLabel: 'Office, Admin, Finance & IT',
+                icon: 'code-2',
+                shortDesc: 'Web/software developers, QA testers, IT support technicians, and system assistants.',
+                fullDesc: 'Technical hiring support for software development, website/application maintenance, testing, and day-to-day IT hardware/network troubleshooting.',
+                roles: ['Frontend / Backend / Full-Stack Developers', 'QA & Software Testing Engineers', 'IT Helpdesk & Desktop Support Staff', 'Web Designer & WordPress Developers', 'System & Network Support Executives'],
+                skills: ['Relevant Coding / Testing / Support Stack', 'Debugging & Requirement Understanding', 'Version Control & Team Collaboration', 'Clear Technical Communication'],
+                experience: 'Junior Engineers to Experienced Developers (1 – 8+ Years)'
+            },
+            {
+                id: 'marketing',
+                title: 'Digital & Growth Marketing',
+                category: 'sales-ops',
+                categoryLabel: 'Sales, Calling & Marketing',
+                icon: 'megaphone',
+                shortDesc: 'Social media executives, performance ads/SEO specialists, content creators, and designers.',
+                fullDesc: 'Connecting teams with marketers who manage social pages, lead campaigns, SEO basics, content calendars, and promotional creatives.',
+                roles: ['Digital Marketing Executive', 'Social Media & Content Executive', 'SEO & Lead Generation Specialist', 'Paid Ads (Meta / Google) Executive', 'Graphic Designer / Canva & Reels Creator'],
+                skills: ['Campaign Execution & Lead Tracking', 'Social Posting, Copy & Creative Sense', 'Basic Analytics & Search Optimization', 'Consistency & Trend Awareness'],
+                experience: 'Executives to Marketing Leads (0 – 7+ Years)'
+            },
+            {
+                id: 'hr-payroll',
+                title: 'HR & Payroll Management',
+                category: 'corporate',
+                categoryLabel: 'Office, Admin, Finance & IT',
+                icon: 'users',
+                shortDesc: 'HR executives, recruiters, attendance/leave coordinators, and payroll support staff.',
+                fullDesc: 'Supporting organizations with HR operations—candidate coordination, joining formalities, attendance records, and payroll data preparation.',
+                roles: ['HR Executive & HR Generalist', 'Recruitment / Talent Sourcing Executive', 'Payroll & Attendance Coordinator', 'HR Admin & Onboarding Executive', 'Employee Records Coordinator'],
+                skills: ['Candidate Calling & Interview Coordination', 'Attendance, Leave & Joining Documentation', 'Payroll Input & Employee Record Care', 'Confidentiality & People Handling'],
+                experience: 'HR Trainees to HR Managers (0 – 8+ Years)'
+            },
+            {
+                id: 'medical',
+                title: 'Healthcare & Medical Staffing',
+                category: 'field-sector',
+                categoryLabel: 'Field, Logistics & Sector',
+                icon: 'heart-pulse',
+                shortDesc: 'Clinic front-desk/admin, pharmacy/pharma sales staff, lab/diagnostic staff, and support.',
+                fullDesc: 'Hiring support for clinics, diagnostic centers, pharmacies, and healthcare businesses needing organized front-desk, support, and sales staff.',
+                roles: ['Clinic / Hospital Front-Desk & Billing Staff', 'Pharma Sales & Medical Representatives', 'Lab & Diagnostic Support Staff', 'Healthcare Operations Coordinators', 'Patient Care Support Staff'],
+                skills: ['Calm Patient & Visitor Interaction', 'Appointment, Billing & Record Accuracy', 'Relevant Qualification / Experience Fit', 'Punctuality & Care Standards'],
+                experience: 'Support Staff to Experienced Specialists (0 – 8+ Years)'
+            },
+            {
+                id: 'fmcg',
+                title: 'FMCG & Retail Operations',
+                category: 'field-sector',
+                categoryLabel: 'Field, Logistics & Sector',
+                icon: 'shopping-bag',
+                shortDesc: 'Retail store staff, sales executives, distributor/trade coordinators, and merchandisers.',
+                fullDesc: 'Staffing for retail outlets, showrooms, and consumer distribution teams focused on customer service, counter sales, and trade coordination.',
+                roles: ['Retail Store Executive & Sales Staff', 'Showroom Counter & Floor Executive', 'Distributor / Trade Sales Executive', 'Store Supervisor & Inventory Staff', 'Promoter & Merchandising Staff'],
+                skills: ['Walk-In Customer Assistance & Closing', 'Display, Stock & Counter Discipline', 'Local Market & Trade Coordination', 'Weekend / Retail Shift Readiness'],
+                experience: 'Floor Staff to Store & Trade Leads (0 – 7+ Years)'
+            },
+            {
+                id: 'realestate-const',
+                title: 'Real Estate & Construction',
+                category: 'field-sector',
+                categoryLabel: 'Field, Logistics & Sector',
+                icon: 'building-2',
+                shortDesc: 'Property sales executives, site coordinators, project supervisors, and technical/site staff.',
+                fullDesc: 'Hiring support for real estate offices and construction/project teams—covering property sales, client visits, site coordination, and technical support.',
+                roles: ['Real Estate Sales & Property Executives', 'Client Visit & CRM Follow-Up Staff', 'Site Supervisor & Project Coordinator', 'Civil / Technical Site Staff', 'Billing & Estimation Support'],
+                skills: ['Client Follow-Up & Site Visit Handling', 'Site Coordination & Daily Reporting', 'Local Area Familiarity & Mobility', 'Practical Execution Mindset'],
+                experience: 'Executives to Site & Sales Leads (0 – 8+ Years)'
+            }
+        ];
+
+        const INDUSTRIES_DATA = [
+            {
+                id: 'ind-corporate',
+                name: 'Corporate Offices & SMEs',
+                icon: 'building',
+                summary: 'Offices and growing businesses hiring front-desk, admin, accounts, HR, and back-office staff.',
+                roles: ['Front Office Receptionist', 'Accountant / Tally Staff', 'Back Office & MIS', 'HR Executive', 'Office Admin'],
+                models: 'Direct Permanent Placement & Role-Specific Shortlisting'
+            },
+            {
+                id: 'ind-bpo',
+                name: 'BPO, Calling & Support Desks',
+                icon: 'headphones',
+                summary: 'Customer support teams, telecalling desks, and lead follow-up operations.',
+                roles: ['Telecallers', 'Customer Support Agents', 'Follow-Up Executives', 'Team Leads', 'Process Coordinators'],
+                models: 'Single or Multi-Hire Batch Sourcing & Interview Coordination'
+            },
+            {
+                id: 'ind-sales-retail',
+                name: 'Sales, FMCG & Retail',
+                icon: 'shopping-bag',
+                summary: 'Businesses hiring field sales, inside sales, retail floor staff, and trade coordinators.',
+                roles: ['Sales Executives', 'Store & Counter Staff', 'Territory / Trade Staff', 'Lead Coordinators', 'Sales Supervisors'],
+                models: 'Territory & Store-Level Candidate Screening'
+            },
+            {
+                id: 'ind-it',
+                name: 'IT, Web & Digital Services',
+                icon: 'laptop',
+                summary: 'Software, web, IT support, and digital marketing teams looking for practical contributors.',
+                roles: ['Developers', 'QA / Testers', 'IT Support Staff', 'Digital Marketers', 'Designers'],
+                models: 'Skills-Aligned Screening & Interview Scheduling'
+            },
+            {
+                id: 'ind-logistics',
+                name: 'Logistics & Warehousing',
+                icon: 'truck',
+                summary: 'Warehouses, storage operations, and dispatch teams hiring inventory and coordination staff.',
+                roles: ['Warehouse Staff', 'Inventory Executives', 'Dispatch Coordinators', 'Hub Supervisors', 'Operations Staff'],
+                models: 'Practical Operations & Shift-Ready Candidate Matching'
+            },
+            {
+                id: 'ind-health',
+                name: 'Healthcare & Clinics',
+                icon: 'heart-pulse',
+                summary: 'Clinics, diagnostic centers, and healthcare setups hiring front-desk, billing, and support roles.',
+                roles: ['Front-Desk & Billing Staff', 'Clinic Coordinators', 'Pharma / Medical Staff', 'Lab Support', 'Admin Staff'],
+                models: 'Role-Matched & Polite Service-Oriented Screening'
+            },
+            {
+                id: 'ind-realestate',
+                name: 'Real Estate & Property',
+                icon: 'building-2',
+                summary: 'Property consultancies and sales teams hiring advisors, tele-coordinators, and CRM staff.',
+                roles: ['Property Sales Executives', 'Tele-Sales / Follow-Up', 'CRM & Documentation Staff', 'Site Coordinators', 'Sales Leads'],
+                models: 'Sales & Follow-Up Focused Candidate Sourcing'
+            },
+            {
+                id: 'ind-construction',
+                name: 'Construction & Site Projects',
+                icon: 'hard-hat',
+                summary: 'Project and site teams hiring supervisors, site coordinators, and billing/admin support.',
+                roles: ['Site Supervisors', 'Project Coordinators', 'Technical Site Staff', 'Billing / Site Admin', 'Store Staff'],
+                models: 'Location & Site-Readiness Verified Hiring'
+            }
+        ];
+
+        const EMPLOYER_REVIEWS = [
+            {
+                name: 'Deepak Verma',
+                role: 'Office & Operations Lead',
+                company: 'Commercial Services Firm, New Delhi',
+                sector: 'Front Office & Admin',
+                photo: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=80',
+                quote: 'Finding a front-office receptionist who speaks politely, handles visitors calmly, and works comfortably near our office took time earlier. Silics shared well-checked profiles that matched what we asked for.'
+            },
+            {
+                name: 'Neha Agarwal',
+                role: 'HR & Admin Manager',
+                company: 'Trading & Distribution Business',
+                sector: 'Accounts & Tally',
+                photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80',
+                quote: 'Our accounts team needed someone comfortable with Tally entries, billing, and daily Excel sheets. The candidates lined up through Silics were clear on their experience and salary expectations from the start.'
+            },
+            {
+                name: 'Rohan Malhotra',
+                role: 'Team Manager – Calling & Support',
+                company: 'Customer Outreach Desk',
+                sector: 'BPO & Telecalling',
+                photo: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=300&q=80',
+                quote: 'In calling roles, half the battle is candidates knowing the shift and calling process before walking in. Coordination with Silics has been straightforward and responsive.'
+            },
+            {
+                name: 'Pooja Sethi',
+                role: 'Business Operations Coordinator',
+                company: 'Retail & Sales Team',
+                sector: 'Sales & Retail',
+                photo: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80',
+                quote: 'They listened carefully to our sales and follow-up requirements instead of sending random profiles. Interview scheduling was smooth and easy to manage.'
+            },
+            {
+                name: 'Manoj Tiwari',
+                role: 'Store & Dispatch Supervisor',
+                company: 'Supply & Distribution Hub',
+                sector: 'Logistics & Warehouse',
+                photo: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=300&q=80',
+                quote: 'For warehouse and dispatch support, reliability and willingness to work on-ground matter most. Silics helped connect us with candidates who understood the practical side of the job.'
+            },
+            {
+                name: 'Dr. Ananya Sen',
+                role: 'Clinic Administrator',
+                company: 'Outpatient Healthcare Setup',
+                sector: 'Healthcare & Admin',
+                photo: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=300&q=80',
+                quote: 'Front-desk and patient coordination staff need patience and clear communication. The team kept our requirements in mind and coordinated interviews without hassle.'
+            }
+        ];
+
+        let currentHeroSlide = 0;
+        let heroSlideInterval = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderServicesGrid('all');
+            renderIndustriesGrid();
+            renderEmployerReviews();
+            populateGetStartedDomains();
+            populateCandidateRoleSelect();
+            startHeroCarousel();
+            lucide.createIcons();
+        });
+
+        function navigateTo(viewId, subTab = null) {
+            const views = ['home', 'about', 'services', 'industries', 'case-studies', 'contact'];
+            views.forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if (el) {
+                    if (v === viewId) {
+                        el.classList.remove('hidden');
+                        el.classList.remove('page-view');
+                        void el.offsetWidth;
+                        el.classList.add('page-view');
+                    } else {
+                        el.classList.add('hidden');
+                    }
+                }
+            });
+
+            document.querySelectorAll('[data-nav]').forEach(btn => {
+                if (btn.getAttribute('data-nav') === viewId) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            document.querySelectorAll('[data-mnav]').forEach(btn => {
+                if (btn.getAttribute('data-mnav') === viewId) {
+                    btn.className = 'w-full text-left block px-4 py-2.5 rounded-xl text-base font-semibold text-silics-blue bg-blue-50/70';
+                } else {
+                    btn.className = 'w-full text-left block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50';
+                }
+            });
+
+            if (viewId === 'contact' && subTab) {
+                switchContactTab(subTab);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        function showHeroSlide(index) {
+            const slides = document.querySelectorAll('.carousel-slide');
+            const dots = document.querySelectorAll('.carousel-dot');
+            if (!slides.length) return;
+
+            currentHeroSlide = (index + slides.length) % slides.length;
+
+            slides.forEach((slide, i) => {
+                if (i === currentHeroSlide) {
+                    slide.classList.remove('opacity-0', 'z-0', 'pointer-events-none');
+                    slide.classList.add('opacity-100', 'z-10');
+                } else {
+                    slide.classList.remove('opacity-100', 'z-10');
+                    slide.classList.add('opacity-0', 'z-0', 'pointer-events-none');
+                }
+            });
+
+            dots.forEach((dot, i) => {
+                if (i === currentHeroSlide) {
+                    dot.className = 'carousel-dot w-5 h-2 rounded-full bg-white transition-all';
+                } else {
+                    dot.className = 'carousel-dot w-2 h-2 rounded-full bg-white/45 hover:bg-white/80 transition-all';
+                }
+            });
+        }
+
+        function nextHeroSlide() {
+            showHeroSlide(currentHeroSlide + 1);
+            resetHeroCarouselTimer();
+        }
+
+        function prevHeroSlide() {
+            showHeroSlide(currentHeroSlide - 1);
+            resetHeroCarouselTimer();
+        }
+
+        function goToHeroSlide(idx) {
+            showHeroSlide(idx);
+            resetHeroCarouselTimer();
+        }
+
+        function startHeroCarousel() {
+            heroSlideInterval = setInterval(() => {
+                showHeroSlide(currentHeroSlide + 1);
+            }, 4500);
+        }
+
+        function resetHeroCarouselTimer() {
+            clearInterval(heroSlideInterval);
+            startHeroCarousel();
+        }
+
+        function renderServicesGrid(filterCategory) {
+            const grid = document.getElementById('servicesGrid');
+            if (!grid) return;
+
+            const filtered = filterCategory === 'all'
+                ? SERVICES_DATA
+                : SERVICES_DATA.filter(s => s.category === filterCategory);
+
+            grid.innerHTML = filtered.map(service => `
+                <div onclick="openServiceDetail('${service.id}')" class="corp-card rounded-2xl p-6 flex flex-col justify-between cursor-pointer group">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-[54px] h-[54px] rounded-2xl bg-silics-blue text-white flex items-center justify-center shadow-md shadow-blue-600/20 group-hover:scale-105 transition-transform">
+                                <i data-lucide="${service.icon}" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-silics-slateBg text-slate-600 border border-slate-200/70">
+                                ${service.roles.length} Roles
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-silics-navy group-hover:text-silics-blue transition-colors mb-2">
+                            ${service.title}
+                        </h3>
+                        <p class="text-slate-600 text-[13.5px] leading-relaxed mb-4">
+                            ${service.shortDesc}
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-silics-blue">
+                        <span>Click for Role Details</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function filterServices(cat) {
+            document.querySelectorAll('.s-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-sfilter') === cat) {
+                    btn.className = 's-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-silics-blue text-white shadow-sm transition-all';
+                } else {
+                    btn.className = 's-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-silics-slateBg text-slate-700 hover:bg-blue-50 transition-all';
+                }
+            });
+            renderServicesGrid(cat);
+        }
+
+        function openServiceDetail(serviceId) {
+            const service = SERVICES_DATA.find(s => s.id === serviceId);
+            if (!service) return;
+
+            document.getElementById('sdIconBox').innerHTML = `<i data-lucide="${service.icon}" class="w-7 h-7"></i>`;
+            document.getElementById('sdCategoryBadge').textContent = service.categoryLabel;
+            document.getElementById('sdTitle').textContent = service.title;
+            document.getElementById('sdDescription').textContent = service.fullDesc;
+            document.getElementById('sdExperience').textContent = service.experience;
+
+            document.getElementById('sdRolesList').innerHTML = service.roles.map(r => `
+                <li class="flex items-start gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-silics-blue mt-1.5 shrink-0"></span>
+                    <span>${r}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('sdSkillsList').innerHTML = service.skills.map(sk => `
+                <li class="flex items-start gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-silics-navy mt-1.5 shrink-0"></span>
+                    <span>${sk}</span>
+                </li>
+            `).join('');
+
+            const hireBtn = document.getElementById('sdHireBtn');
+            hireBtn.onclick = () => {
+                closeServiceDetail();
+                openGetStartedModal(service.title);
+            };
+
+            document.getElementById('serviceDetailModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeServiceDetail() {
+            document.getElementById('serviceDetailModal').classList.add('hidden');
+        }
+
+        function renderIndustriesGrid() {
+            const grid = document.getElementById('industriesGrid');
+            if (!grid) return;
+
+            grid.innerHTML = INDUSTRIES_DATA.map(ind => `
+                <div onclick="openIndustryDetail('${ind.id}')" class="corp-card rounded-2xl p-6 flex flex-col justify-between cursor-pointer group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-blue-50 text-silics-blue group-hover:bg-silics-blue group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+                            <i data-lucide="${ind.icon}" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-silics-navy mb-2">${ind.name}</h3>
+                        <p class="text-slate-600 text-[13.5px] leading-relaxed mb-4">${ind.summary}</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-silics-blue">
+                        <span>Explore Sector Roles</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openIndustryDetail(indId) {
+            const ind = INDUSTRIES_DATA.find(i => i.id === indId);
+            if (!ind) return;
+
+            document.getElementById('indTitle').textContent = ind.name;
+            document.getElementById('indDesc').textContent = ind.summary;
+            document.getElementById('indModels').textContent = ind.models;
+            document.getElementById('indRolesTags').innerHTML = ind.roles.map(r => `
+                <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-silics-navy">${r}</span>
+            `).join('');
+
+            document.getElementById('indHireBtn').onclick = () => {
+                closeIndustryDetail();
+                openGetStartedModal(ind.name);
+            };
+
+            document.getElementById('industryDetailModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeIndustryDetail() {
+            document.getElementById('industryDetailModal').classList.add('hidden');
+        }
+
+        function createReviewCardHTML(rev) {
+            return `
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-1 text-amber-400">
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            </div>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-silics-blue">${rev.sector}</span>
+                        </div>
+                        <p class="text-slate-700 text-sm leading-relaxed italic mb-6">"${rev.quote}"</p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center gap-3.5">
+                        <img src="${rev.photo}"
+                             onerror="this.onerror=null;this.src='https://placehold.co/100x100/0B1547/FFFFFF?text=${encodeURIComponent(rev.name.charAt(0))}';"
+                             alt="${rev.name}"
+                             class="w-12 h-12 rounded-full object-cover border-2 border-blue-100 shrink-0">
+                        <div>
+                            <h4 class="font-display font-bold text-sm text-silics-navy">${rev.name}</h4>
+                            <p class="text-xs font-medium text-silics-blue">${rev.role}</p>
+                            <p class="text-[11px] text-slate-500">${rev.company}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderEmployerReviews() {
+            const homeContainer = document.getElementById('homeReviewsPreview');
+            const fullContainer = document.getElementById('allEmployerReviewsGrid');
+
+            if (homeContainer) {
+                homeContainer.innerHTML = EMPLOYER_REVIEWS.slice(0, 3).map(createReviewCardHTML).join('');
+            }
+            if (fullContainer) {
+                fullContainer.innerHTML = EMPLOYER_REVIEWS.map(createReviewCardHTML).join('');
+            }
+        }
+
+        function populateGetStartedDomains() {
+            const box = document.getElementById('gsDomainCheckboxes');
+            if (!box) return;
+
+            box.innerHTML = SERVICES_DATA.map(s => `
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:border-silics-blue cursor-pointer bg-slate-50/60 has-[:checked]:bg-blue-50 has-[:checked]:border-silics-blue transition-all">
+                    <input type="checkbox" name="gsDomains" value="${s.title}" class="w-4 h-4 text-silics-blue rounded border-slate-300 focus:ring-silics-blue">
+                    <span class="text-xs font-semibold text-silics-navy">${s.title}</span>
+                </label>
+            `).join('');
+        }
+
+        function populateCandidateRoleSelect() {
+            const select = document.getElementById('candidateRoleSelect');
+            if (!select) return;
+
+            select.innerHTML = SERVICES_DATA.map(s => `<option value="${s.title}">${s.title}</option>`).join('');
+        }
+
+        function openGetStartedModal(preselectTitle = null) {
+            goToGsStep(1);
+            const checkboxes = document.querySelectorAll('input[name="gsDomains"]');
+            checkboxes.forEach(cb => {
+                cb.checked = preselectTitle && cb.value.toLowerCase().includes(preselectTitle.toLowerCase().split(' ')[0]);
+            });
+            if (preselectTitle && !Array.from(checkboxes).some(cb => cb.checked)) {
+                document.getElementById('gsJobNotes').value = `Hiring requirement for: ${preselectTitle}`;
+            }
+            document.getElementById('getStartedModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeGetStartedModal() {
+            document.getElementById('getStartedModal').classList.add('hidden');
+        }
+
+        function goToGsStep(step) {
+            if (step === 2) {
+                const checked = document.querySelectorAll('input[name="gsDomains"]:checked');
+                if (checked.length === 0) {
+                    showToast('Please select at least one hiring domain to continue.');
+                    return;
+                }
+            }
+
+            [1, 2, 3].forEach(s => {
+                const stepEl = document.getElementById(`gsStep${s}`);
+                const barEl = document.getElementById(`gsBar${s}`);
+                const labelEl = document.getElementById(`gsLabel${s}`);
+
+                if (s === step) {
+                    stepEl.classList.remove('hidden');
+                } else {
+                    stepEl.classList.add('hidden');
+                }
+
+                if (s <= step) {
+                    barEl.className = 'h-1.5 rounded-full bg-silics-blue transition-all';
+                    labelEl.className = 'block text-[11px] font-bold text-silics-blue mt-1';
+                } else {
+                    barEl.className = 'h-1.5 rounded-full bg-slate-200 transition-all';
+                    labelEl.className = 'block text-[11px] font-semibold text-slate-400 mt-1';
+                }
+            });
+            lucide.createIcons();
+        }
+
+        function submitGetStartedFlow(event) {
+            event.preventDefault();
+            const selectedDomains = Array.from(document.querySelectorAll('input[name="gsDomains"]:checked')).map(c => c.value);
+            const company = document.getElementById('gsCompany').value;
+            event.target.reset();
+            closeGetStartedModal();
+            showToast(`Hiring request noted for ${company} (${selectedDomains.slice(0, 2).join(', ')}). Our team will follow up shortly.`);
+        }
+
+        function switchContactTab(tab) {
+            const genBtn = document.getElementById('tabGeneralBtn');
+            const candBtn = document.getElementById('tabCandidateBtn');
+            const genForm = document.getElementById('generalContactForm');
+            const candForm = document.getElementById('candidateCvForm');
+
+            if (tab === 'candidate') {
+                candBtn.className = 'px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-silics-blue text-white transition-all';
+                genBtn.className = 'px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-silics-navy transition-all';
+                candForm.classList.remove('hidden');
+                genForm.classList.add('hidden');
+            } else {
+                genBtn.className = 'px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-silics-navy text-white transition-all';
+                candBtn.className = 'px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-silics-navy transition-all';
+                genForm.classList.remove('hidden');
+                candForm.classList.add('hidden');
+            }
+        }
+
+        function handleGeneralContactSubmit(event) {
+            event.preventDefault();
+            event.target.reset();
+            showToast('Message submitted for Silics Staffing New Delhi (info@silicsstaffing.in). We will get back to you soon.');
+        }
+
+        function handleCandidateCvSubmit(event) {
+            event.preventDefault();
+            event.target.reset();
+            showToast('Your CV details have been noted. We will reach out if a matching role opens up.');
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto flex items-start gap-3 p-4 rounded-2xl bg-silics-navy border-l-4 border-silics-blue text-white shadow-2xl page-view';
+            toast.innerHTML = `
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-sky-400 shrink-0 mt-0.5"></i>
+                <div class="text-xs sm:text-sm font-medium leading-snug flex-grow">${message}</div>
+                <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.style.opacity = '0';
+                    toast.style.transition = 'opacity 0.3s ease';
+                    setTimeout(() => toast.remove(), 300);
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
