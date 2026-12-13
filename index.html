@@ -1926,14 +1926,44 @@
             lucide.createIcons();
         }
 
-        function submitGetStartedFlow(event) {
-            event.preventDefault();
-            const selectedDomains = Array.from(document.querySelectorAll('input[name="gsDomains"]:checked')).map(c => c.value);
-            const company = document.getElementById('gsCompany').value;
-            event.target.reset();
-            closeGetStartedModal();
-            showToast(`Hiring request noted for ${company} (${selectedDomains.slice(0, 2).join(', ')}). Our team will follow up shortly.`);
-        }
+       function openWhatsAppWithDetails(messageText) {
+    const waUrl = `https://wa.me/919811745138?text=${encodeURIComponent(messageText)}`;
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+}
+
+function submitGetStartedFlow(event) {
+    event.preventDefault();
+    const selectedDomains = Array.from(document.querySelectorAll('input[name="gsDomains"]:checked')).map(c => c.value);
+    const headcount = document.querySelector('input[name="gsHeadcount"]:checked')?.value || '1 Hire';
+    const urgency = document.getElementById('gsUrgency').value;
+    const workMode = document.getElementById('gsWorkMode').value;
+    const location = document.getElementById('gsLocation').value;
+    const budget = document.getElementById('gsBudget').value;
+    const jobNotes = document.getElementById('gsJobNotes').value;
+    const company = document.getElementById('gsCompany').value;
+    const contactName = document.getElementById('gsContactName').value;
+    const email = document.getElementById('gsEmail').value;
+    const phone = document.getElementById('gsPhone').value;
+
+    const msg =
+        `*New Hiring Request - Silics Staffing*\n` +
+        `Company: ${company}\n` +
+        `Contact: ${contactName}\n` +
+        `Phone: ${phone}\n` +
+        `Email: ${email}\n` +
+        `Domains: ${selectedDomains.join(', ')}\n` +
+        `Headcount: ${headcount}\n` +
+        `Timeline: ${urgency}\n` +
+        `Work Mode: ${workMode}\n` +
+        `Location: ${location}\n` +
+        `Salary: ${budget}\n` +
+        `Notes: ${jobNotes || 'N/A'}`;
+
+    openWhatsAppWithDetails(msg);
+    event.target.reset();
+    closeGetStartedModal();
+    showToast('Opening WhatsApp to send hiring details to +91 9811745138.');
+}
 
         function switchContactTab(tab) {
             const genBtn = document.getElementById('tabGeneralBtn');
@@ -1954,17 +1984,49 @@
             }
         }
 
-        function handleGeneralContactSubmit(event) {
-            event.preventDefault();
-            event.target.reset();
-            showToast('Message submitted for Silics Staffing New Delhi (info@silicsstaffing.in). We will get back to you soon.');
-        }
+       function handleGeneralContactSubmit(event) {
+    event.preventDefault();
+    const name = document.getElementById('genName').value;
+    const email = document.getElementById('genEmail').value;
+    const phone = document.getElementById('genPhone').value;
+    const inquirySubject = document.getElementById('genSubject').value;
+    const message = document.getElementById('genMessage').value;
+
+    const msg =
+        `*General Inquiry - Silics Staffing*\n` +
+        `Name: ${name}\n` +
+        `Phone: ${phone}\n` +
+        `Email: ${email}\n` +
+        `Subject: ${inquirySubject}\n` +
+        `Message: ${message}`;
+
+    openWhatsAppWithDetails(msg);
+    event.target.reset();
+    showToast('Opening WhatsApp to send message to +91 9811745138.');
+}
 
         function handleCandidateCvSubmit(event) {
-            event.preventDefault();
-            event.target.reset();
-            showToast('Your CV details have been noted. We will reach out if a matching role opens up.');
-        }
+    event.preventDefault();
+    const name = document.getElementById('candName').value;
+    const phone = document.getElementById('candPhone').value;
+    const roleDomain = document.getElementById('candidateRoleSelect').value;
+    const experience = document.getElementById('candExp').value;
+    const location = document.getElementById('candLocation').value;
+    const resumeInfo = document.getElementById('candResumeLink').value;
+
+    const msg =
+        `*Candidate Application - Silics Staffing*\n` +
+        `Name: ${name}\n` +
+        `Phone: ${phone}\n` +
+        `Role: ${roleDomain}\n` +
+        `Experience: ${experience}\n` +
+        `Location: ${location}\n` +
+        `Resume/Link: ${resumeInfo}`;
+
+    openWhatsAppWithDetails(msg);
+    event.target.reset();
+    showToast('Opening WhatsApp to send CV details to +91 9811745138.');
+}
 
         function showToast(message) {
             const container = document.getElementById('toastContainer');
