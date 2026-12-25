@@ -841,96 +841,96 @@
                             </div>
 
                             <!-- Form A: General Business Inquiry -->
-                            <form id="generalContactForm" onsubmit="handleGeneralContactSubmit(event)" class="space-y-4">
-                                <h2 class="font-display font-bold text-2xl text-silics-navy">Send Us a Message</h2>
-                                <p class="text-sm text-slate-600 mb-4">For general questions, meeting requests, or business coordination with Silics Staffing New Delhi.</p>
+<form id="generalContactForm" onsubmit="handleGeneralContactSubmit(event)" class="space-y-4">
+    <h2 class="font-display font-bold text-2xl text-silics-navy">Send Us a Message</h2>
+    <p class="text-sm text-slate-600 mb-4">For general questions, meeting requests, or business coordination with Silics Staffing New Delhi.</p>
 
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Your Name *</label>
-                                        <input type="text" required placeholder="Amitabh Singh" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Email Address *</label>
-                                        <input type="email" required placeholder="amitabh@domain.com" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
-                                    </div>
-                                </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Your Name *</label>
+            <input id="genName" type="text" required placeholder="Amitabh Singh" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+        </div>
+        <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Email Address *</label>
+            <input id="genEmail" type="email" required placeholder="amitabh@domain.com" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+        </div>
+    </div>
 
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Phone Number *</label>
-                                        <input type="tel" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Inquiry Subject *</label>
-                                        <select class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
-                                            <option>General Inquiry</option>
-                                            <option>Schedule a Discussion</option>
-                                            <option>Business Coordination</option>
-                                            <option>Other</option>
-                                        </select>
-                                    </div>
-                                </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Phone Number *</label>
+            <input id="genPhone" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+        </div>
+        <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Inquiry Subject *</label>
+            <select id="genSubject" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+                <option>General Inquiry</option>
+                <option>Schedule a Discussion</option>
+                <option>Business Coordination</option>
+                <option>Other</option>
+            </select>
+        </div>
+    </div>
 
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Message *</label>
-                                    <textarea rows="4" required placeholder="How can our team help you?" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue"></textarea>
-                                </div>
+    <div>
+        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Message *</label>
+        <textarea id="genMessage" rows="4" required placeholder="How can our team help you?" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue"></textarea>
+    </div>
 
-                                <button type="submit" class="bg-silics-navy hover:bg-silics-royal text-white font-semibold text-sm px-8 py-3.5 rounded-full shadow-md transition-all">
-                                    Send Message
-                                </button>
-                            </form>
+    <button type="submit" class="bg-silics-navy hover:bg-silics-royal text-white font-semibold text-sm px-8 py-3.5 rounded-full shadow-md transition-all">
+        Send Message
+    </button>
+</form>
 
-                            <!-- Form B: Candidate CV Submission -->
-                            <form id="candidateCvForm" onsubmit="handleCandidateCvSubmit(event)" class="hidden space-y-4">
-                                <h2 class="font-display font-bold text-2xl text-silics-navy">Apply for Jobs / Submit Your CV</h2>
-                                <p class="text-sm text-slate-600 mb-4">Share your preferred role and resume so we can reach out when a suitable opening matches.</p>
+<!-- Form B: Candidate CV Submission -->
+<form id="candidateCvForm" onsubmit="handleCandidateCvSubmit(event)" class="hidden space-y-4">
+    <h2 class="font-display font-bold text-2xl text-silics-navy">Apply for Jobs / Submit Your CV</h2>
+    <p class="text-sm text-slate-600 mb-4">Share your preferred role and resume so we can reach out when a suitable opening matches.</p>
 
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Full Name *</label>
-                                        <input type="text" required placeholder="Priya Sharma" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Mobile / WhatsApp *</label>
-                                        <input type="tel" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
-                                    </div>
-                                </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Full Name *</label>
+            <input id="candName" type="text" required placeholder="Priya Sharma" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+        </div>
+        <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Mobile / WhatsApp *</label>
+            <input id="candPhone" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+        </div>
+    </div>
 
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Preferred Role Domain *</label>
-                                        <select id="candidateRoleSelect" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
-                                            <!-- Populated dynamically from SERVICES_DATA -->
-                                        </select>
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Total Experience *</label>
-                                        <select class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
-                                            <option>Fresher (0–1 Year)</option>
-                                            <option>1 – 3 Years</option>
-                                            <option>3 – 6 Years</option>
-                                            <option>6+ Years (Senior / Lead)</option>
-                                        </select>
-                                    </div>
-                                </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Preferred Role Domain *</label>
+            <select id="candidateRoleSelect" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+                <!-- Populated dynamically from SERVICES_DATA -->
+            </select>
+        </div>
+        <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Total Experience *</label>
+            <select id="candExp" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+                <option>Fresher (0–1 Year)</option>
+                <option>1 – 3 Years</option>
+                <option>3 – 6 Years</option>
+                <option>6+ Years (Senior / Lead)</option>
+            </select>
+        </div>
+    </div>
 
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Preferred Location *</label>
-                                        <input type="text" required placeholder="New Delhi / NCR / Remote" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Attach Resume (PDF / DOCX) *</label>
-                                        <input type="file" accept=".pdf,.doc,.docx" required class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 file:mr-3 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-silics-blue hover:file:bg-blue-100">
-                                    </div>
-                                </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Preferred Location *</label>
+            <input id="candLocation" type="text" required placeholder="New Delhi / NCR / Remote" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-silics-blue">
+        </div>
+        <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Attach Resume (PDF / DOCX) *</label>
+            <input id="candResumeFile" type="file" accept=".pdf,.doc,.docx" required class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 file:mr-3 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-silics-blue hover:file:bg-blue-100">
+        </div>
+    </div>
 
-                                <button type="submit" class="bg-silics-blue hover:bg-silics-blueHover text-white font-semibold text-sm px-8 py-3.5 rounded-full shadow-md transition-all">
-                                    Submit CV
-                                </button>
-                            </form>
+    <button type="submit" class="bg-silics-blue hover:bg-silics-blueHover text-white font-semibold text-sm px-8 py-3.5 rounded-full shadow-md transition-all">
+        Submit CV
+    </button>
+</form>
                         </div>
 
                         <!-- Right 5 Cols -->
@@ -1985,13 +1985,15 @@ function submitGetStartedFlow(event) {
             }
         }
 
-       function handleGeneralContactSubmit(event) {
+     function handleGeneralContactSubmit(event) {
     event.preventDefault();
-    const name = document.getElementById('genName').value;
-    const email = document.getElementById('genEmail').value;
-    const phone = document.getElementById('genPhone').value;
-    const inquirySubject = document.getElementById('genSubject').value;
-    const message = document.getElementById('genMessage').value;
+    const form = event.target;
+
+    const name = document.getElementById('genName')?.value.trim() || '';
+    const email = document.getElementById('genEmail')?.value.trim() || '';
+    const phone = document.getElementById('genPhone')?.value.trim() || '';
+    const inquirySubject = document.getElementById('genSubject')?.value || '';
+    const message = document.getElementById('genMessage')?.value.trim() || '';
 
     const msg =
         `*General Inquiry - Silics Staffing*\n` +
@@ -2001,19 +2003,30 @@ function submitGetStartedFlow(event) {
         `Subject: ${inquirySubject}\n` +
         `Message: ${message}`;
 
-    openWhatsAppWithDetails(msg);
-    event.target.reset();
-    showToast('Opening WhatsApp to send message to +91 9811745138.');
+    if (typeof openWhatsAppWithDetails === 'function') {
+        openWhatsAppWithDetails(msg);
+    }
+    form.reset();
+    if (typeof showToast === 'function') {
+        showToast('Opening WhatsApp to send message to +91 9811745138.');
+    }
 }
 
-        function handleCandidateCvSubmit(event) {
+function handleCandidateCvSubmit(event) {
     event.preventDefault();
-    const name = document.getElementById('candName').value;
-    const phone = document.getElementById('candPhone').value;
-    const roleDomain = document.getElementById('candidateRoleSelect').value;
-    const experience = document.getElementById('candExp').value;
-    const location = document.getElementById('candLocation').value;
-    const resumeInfo = document.getElementById('candResumeLink').value;
+    const form = event.target;
+
+    const name = document.getElementById('candName')?.value.trim() || '';
+    const phone = document.getElementById('candPhone')?.value.trim() || '';
+    const roleDomain = document.getElementById('candidateRoleSelect')?.value || '';
+    const experience = document.getElementById('candExp')?.value || '';
+    const location = document.getElementById('candLocation')?.value.trim() || '';
+
+    const resumeLinkEl = document.getElementById('candResumeLink');
+    const resumeFileEl = document.getElementById('candResumeFile');
+    const resumeInfo = resumeLinkEl?.value.trim()
+        || resumeFileEl?.files?.[0]?.name
+        || 'Attached in WhatsApp';
 
     const msg =
         `*Candidate Application - Silics Staffing*\n` +
@@ -2024,12 +2037,14 @@ function submitGetStartedFlow(event) {
         `Location: ${location}\n` +
         `Resume/Link: ${resumeInfo}`;
 
-    openWhatsAppWithDetails(msg);
-    event.target.reset();
-    showToast('Opening WhatsApp to send CV details to +91 9811745138.');
+    if (typeof openWhatsAppWithDetails === 'function') {
+        openWhatsAppWithDetails(msg);
+    }
+    form.reset();
+    if (typeof showToast === 'function') {
+        showToast('Opening WhatsApp to send CV details to +91 9811745138.');
+    }
 }
-
-        function showToast(message) {
             const container = document.getElementById('toastContainer');
             const toast = document.createElement('div');
             toast.className = 'pointer-events-auto flex items-start gap-3 p-4 rounded-2xl bg-silics-navy border-l-4 border-silics-blue text-white shadow-2xl page-view';
