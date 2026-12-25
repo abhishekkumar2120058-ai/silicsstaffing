@@ -1985,7 +1985,7 @@ function submitGetStartedFlow(event) {
             }
         }
 
-     function handleGeneralContactSubmit(event) {
+    function handleGeneralContactSubmit(event) {
     event.preventDefault();
     const form = event.target;
 
@@ -2045,7 +2045,8 @@ function handleCandidateCvSubmit(event) {
         showToast('Opening WhatsApp to send CV details to +91 9811745138.');
     }
 }
-            const container = document.getElementById('toastContainer');
+            function showToast(message) {
+                const container = document.getElementById('toastContainer');
             const toast = document.createElement('div');
             toast.className = 'pointer-events-auto flex items-start gap-3 p-4 rounded-2xl bg-silics-navy border-l-4 border-silics-blue text-white shadow-2xl page-view';
             toast.innerHTML = `
